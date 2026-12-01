@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: agro, POSTGRES_PASSWORD: agro, POSTGRES_DB: agroconecta}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://agro:agro@db:5432/agroconecta
+      WEB: "1"
+    ports: ["8550:8550"]
+    depends_on: [db]
+volumes:
+  pgdata:
